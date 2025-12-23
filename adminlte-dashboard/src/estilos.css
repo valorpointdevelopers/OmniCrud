@@ -1,0 +1,1309 @@
+/* =========================================
+   ESTILOS GENERALES Y LAYOUT
+   ========================================= */
+.appcontenido {
+  height: auto;
+  min-height: calc(100vh - 150px);
+  overflow: visible;
+}
+
+.appcontenido .App {
+  height: auto;
+  overflow: visible;
+}
+/* =========================================
+   FLECHAS Y WIDGETS
+   ========================================= */
+.arrow-container {
+  margin-bottom: 7px;
+}
+.arrow-container span {
+  top: -8px;
+  left: 10px;
+}
+.arrowtuto { text-align: left; }
+
+.arrow-tutorial { font-size: 36px; color: #007bff; }
+.arrow-tutorial-text { position: relative; }
+
+.arrow-terminal { font-size: 36px; color: #28a745; position: relative; }
+.arrow-terminal-text { position: relative; }
+
+.arrow-remote { font-size: 36px; color: #ff0730; position: relative; }
+
+.arrow-sql { font-size: 36px; color: #ffc107; position: relative; }
+.arrow-sql-text { position: relative; }
+
+
+/* =========================================
+   MODALES Y FONDOS
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  padding: 20px;
+}
+
+.modal-overlay.d-none {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal-language-architecture {
+  position: relative;
+  background: rgba(255, 255, 255, 0.95); 
+  padding: 60px 40px; 
+  border-radius: 20px; 
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+  width: 900px;
+  max-width: 95%;
+  text-align: center;
+  min-height: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-language-architecture h2 {
+  position: absolute;
+  top: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  color: #333;
+  width: 100%;
+}
+
+.architecture-selection h3,
+.language-selection h3,
+.framework-selection h3 {
+  margin-bottom: 40px;
+  font-size: 1.4rem;
+  color: #444;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Fondo para guardar configuración */
+.custom-backdrop {
+  background-color: rgba(10, 10, 10, 0.781);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(12px);
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 1040;
+  transition: opacity 0.3s ease;
+  opacity: 0;
+}
+
+.custom-backdrop.show { 
+  opacity: 1; 
+}
+
+
+/* =========================================
+   BOTONES GENERALES (Footer Modal)
+   ========================================= */
+.modal-footer .btn {
+  border-radius: 8px;
+  font-size: 16px;
+  padding: 10px 25px;
+  transition: background-color 0.3s ease;
+}
+
+.modal-footer .btn-primary {
+  background-color: #007bff;
+  border: none;
+  margin-left: 10px;
+}
+.modal-footer .btn-primary:hover { background-color: #0056b3; }
+
+.modal-footer .btn-secondary {
+  background-color: #6c757d;
+  border: none;
+}
+.modal-footer .btn-secondary:hover { background-color: #5a6268; }
+
+
+/* =========================================
+   ESTILO DE TARJETAS (CARDS) UNIFICADO
+    - LENGUAJE
+    - ARQUITECTURA
+    - FRAMEWORK
+   ========================================= */
+
+/* --- 1. SELECCIÓN DE LENGUAJE (Java, PHP) --- */
+.language-selection {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.language-selection button {
+  width: 160px;
+  height: 160px;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 15px;
+  color: #444;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.language-selection button:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+  border-color: #007bff; 
+  color: #007bff;
+}
+
+.language-selection button:hover:nth-of-type(2) {
+  border-color: #b91bf8;
+  color: #b91bf8;
+}
+
+.language-selection img {
+  width: 60px;
+  height: 60px;
+  margin-bottom: 15px;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.language-selection button:hover img {
+  transform: scale(1.1);
+}
+
+/* --- BOTÓN DE CERRAR --- */
+.modal-language-architecture {
+  position: relative; 
+}
+
+.language-selection button:last-of-type {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  border: 2px solid #ccc;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 10;
+}
+
+.language-selection button:last-of-type::before {
+  display: none;
+}
+
+.language-selection button:last-of-type:hover {
+  background-color: #ff4d4d;
+  color: white;
+  border-color: #ff4d4d;
+  transform: rotate(90deg);
+  box-shadow: none;
+}
+
+/* --- 2. SELECCIÓN DE ARQUITECTURA (MVC, Clean, etc) --- */
+.architecture-selection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+.architecture-selection .architecture-btn {
+  background-color: white;
+  color: #444;
+  border: 1px solid #e0e0e0;
+  padding: 20px;
+  width: 300px; 
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  position: static;
+  margin: 0;
+}
+
+.architecture-selection .architecture-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+  background-color: #fff;
+  border-color: #28a745;
+  color: #28a745;
+}
+
+
+/* --- 3. SELECCIÓN DE FRAMEWORK (Angular, Vue)  */
+.framework-selection {
+  text-align: center;
+  padding: 0 20px;
+}
+
+.framework-selection button:not(.back-button) {
+  width: 160px;
+  height: 160px;
+  margin: 0 15px;
+  border-radius: 15px;
+  border: 1px solid #e0e0e0;
+  background-color: white;
+  color: #444;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  padding-top: 60px;
+}
+
+.framework-selection button:not(.back-button):hover {
+  transform: translateY(-7px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+.framework-selection button:not(.back-button)::before {
+  content: '';
+  position: absolute;
+  top: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  transition: transform 0.3s ease;
+}
+
+.framework-selection button:not(.back-button):hover::before {
+  transform: translateX(-50%) scale(1.1);
+}
+
+.framework-selection button:nth-of-type(1)::before {
+  background-image: url('https://angular.io/assets/images/logos/angular/angular.svg');
+}
+.framework-selection button:nth-of-type(1):hover { 
+  color: #dd0031; 
+  border-color: #dd0031;
+}
+
+.framework-selection button:nth-of-type(2)::before {
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/9/95/Vue.js_Logo_2.svg');
+}
+.framework-selection button:nth-of-type(2):hover { 
+  color: #42b883; 
+  border-color: #42b883;
+}
+
+
+/* =========================================
+   BOTÓN REGRESAR (Back Button)
+   ========================================= */
+.back-button {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-color: #343a40;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1050;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: background 0.3s;
+}
+
+.back-button:hover {
+  background-color: #23272b;
+}
+
+/* =========================================
+   OTROS COMPONENTES
+   ========================================= */
+.custom-textarea {
+  background-color: rgb(49, 49, 49);
+  color: yellow;
+  font-family: Consolas, Monaco, monospace;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  resize: none;
+}
+
+.custom-textarea:focus {
+  background-color: rgb(49, 49, 49);
+  color: yellow;
+  outline: none;
+}
+
+.custom-textarea::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: bold;
+}
+
+.custom-button { margin-right: 10px; }
+
+.form-group { margin-bottom: 1.5rem; }
+
+.card { margin-top: 20px; }
+
+.titleColumns {
+  margin: auto;
+  display: block;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.tableslist {
+  font-weight: bolder;
+  text-align: left;
+}
+
+.tableslist hr { height: 40px; }
+
+.deleteTable {
+  color: red;
+  float: right;
+  cursor: pointer;
+}
+.deleteTable:hover { color: blue; }
+
+/* Submenú */
+.submenu {
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  padding: 20px;
+  width: auto;
+}
+.submenu h3 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+.submenu .submenu-btn {
+  margin: 5px;
+  padding: 8px 16px;
+  background-color: #2e3337;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.submenu .submenu-btn:hover { background-color: #2e3337; }
+
+/* Tablas responsive */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+}
+
+
+/* =========================================
+   ACCESIBILIDAD TÁCTIL
+   ========================================= */
+@media (hover: none) and (pointer: coarse) {
+  button,
+  a,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* =========================================
+   SIDEBAR RESPONSIVE - COMPONENTES BASE
+   ========================================= */
+
+/* Botón hamburguesa */
+.mobile-menu-toggle {
+  display: none;
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  z-index: 10003;
+  background: #343a40;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 15px;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  transition: all 0.3s ease;
+}
+
+.mobile-menu-toggle:hover {
+  background: #23272b;
+}
+
+
+
+.mobile-menu-toggle i {
+  font-size: 20px;
+}
+
+/* Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10001;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Botón cerrar */
+.sidebar-close {
+  display: none;
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background 0.3s;
+  z-index: 10;
+}
+
+.sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* =========================================
+   SIDEBAR SIEMPRE VISIBLE (FIXED)
+   ========================================= */
+
+/* Desktop - Sidebar fijo */
+@media (min-width: 769px) {
+  .main-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+  }
+
+  /* Contenido principal con margen para el sidebar */
+  .content-wrapper {
+    margin-left: 250px !important;
+  }
+
+  /* Scroll suave para el sidebar */
+  .main-sidebar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .main-sidebar::-webkit-scrollbar-track {
+    background: #2c3034;
+  }
+
+  .main-sidebar::-webkit-scrollbar-thumb {
+    background: #4b545c;
+    border-radius: 3px;
+  }
+
+  .main-sidebar::-webkit-scrollbar-thumb:hover {
+    background: #5a6268;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - TABLET (Max Width 768px)
+   ========================================= */
+
+@media (max-width: 768px) {
+  /* Modal más compacto */
+  .modal-language-architecture {
+    padding: 40px 20px;
+    min-height: auto;
+    width: 90%;
+  }
+
+  .modal-language-architecture h2 {
+    font-size: 1.5rem;
+    top: 20px;
+  }
+
+  /* Tarjetas de lenguaje más pequeñas */
+  .language-selection button {
+    width: 130px;
+    height: 130px;
+    font-size: 1rem;
+  }
+
+  .language-selection img {
+    width: 50px;
+    height: 50px;
+  }
+
+  /* Framework cards */
+  .framework-selection button:not(.back-button) {
+    width: 130px;
+    height: 130px;
+    margin: 0 10px;
+    font-size: 1rem;
+  }
+
+  .framework-selection button:not(.back-button)::before {
+    width: 50px;
+    height: 50px;
+    top: 20px;
+  }
+
+  /* Arquitectura */
+  .architecture-selection .architecture-btn {
+    width: 250px;
+    font-size: 1rem;
+    padding: 15px;
+  }
+
+  /* Tablas */
+  table {
+    font-size: 14px;
+  }
+
+  table th,
+  table td {
+    padding: 8px;
+  }
+
+  /* Toast */
+  .toast-container {
+    right: 10px;
+    top: 10px;
+  }
+
+  /* SIDEBAR MÓVIL */
+  .mobile-menu-toggle {
+    display: block !important;
+  }
+
+  .main-sidebar {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 10002;
+    background-color: #343a40;
+    overflow-y: auto;
+  }
+
+  .main-sidebar.active {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .sidebar-close {
+    display: block;
+  }
+
+  .wrapper {
+    position: relative;
+    min-height: 100vh;
+  }
+
+  .content-wrapper {
+    position: relative;
+    margin-left: 0 !important;
+    width: 100% !important;
+    min-height: 100vh;
+    padding-top: 60px;
+    z-index: 1;
+  }
+
+  .content {
+    padding: 15px;
+  }
+
+  .content-header {
+    padding: 15px;
+    margin-bottom: 15px;
+  }
+
+  .content-header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+  }
+
+  .appcontenido {
+    height: auto !important;
+    min-height: calc(100vh - 150px);
+    overflow: visible !important;
+  }
+
+  .appcontenido .App {
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  body.sidebar-open {
+    overflow: hidden;
+  }
+
+  .container-fluid {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .card {
+    margin-bottom: 20px;
+  }
+
+  .arrow-tutorial,
+  .arrow-terminal,
+  .arrow-remote,
+  .arrow-sql {
+    font-size: 28px;
+  }
+
+  .arrowtuto {
+    padding: 10px;
+  }
+
+  body,
+  html {
+    overflow-x: hidden;
+  }
+
+  /* TUTORIAL RESPONSIVE */
+  .row {
+    margin-bottom: 20px;
+  }
+
+  .arrow-container {
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+  }
+
+  .arrow-tutorial,
+  .arrow-terminal,
+  .arrow-remote,
+  .arrow-sql {
+    font-size: 24px !important;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .arrow-tutorial-text,
+  .arrow-terminal-text,
+  .arrow-sql-text {
+    display: block;
+    font-size: 14px;
+    line-height: 1.5;
+    padding-left: 5px;
+  }
+
+  .arrowtuto {
+    text-align: center;
+    padding: 15px;
+  }
+
+  .arrowterminal {
+    background: rgba(40, 167, 69, 0.1);
+    border-left: 4px solid #28a745;
+  }
+
+  .arrowsql {
+    background: rgba(255, 193, 7, 0.1);
+    border-left: 4px solid #ffc107;
+  }
+
+  .arrowremote {
+    background: rgba(255, 7, 48, 0.1);
+    border-left: 4px solid #ff0730;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE (Max Width 480px)
+   ========================================= */
+
+@media (max-width: 480px) {
+  /* Modal overlay con más padding */
+  .modal-overlay {
+    padding: 10px;
+  }
+
+  /* Modal más pequeño */
+  .modal-language-architecture {
+    padding: 50px 15px 20px;
+    border-radius: 15px;
+    min-height: auto;
+    width: 95%;
+  }
+
+  .modal-language-architecture h2 {
+    font-size: 1.3rem;
+    top: 15px;
+    padding: 0 40px;
+  }
+
+  /* Language selection en columna */
+  .language-selection {
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  .language-selection button {
+    width: 100%;
+    max-width: 250px;
+    height: 100px;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+    font-size: 1.1rem;
+  }
+
+  .language-selection img {
+    width: 45px;
+    height: 45px;
+    margin: 0;
+  }
+
+  .language-selection button:last-of-type {
+    width: 35px;
+    height: 35px;
+    font-size: 1.2rem;
+    top: 12px;
+    right: 12px;
+  }
+
+  /* Framework selection en columna */
+  .framework-selection {
+    padding: 0 10px;
+  }
+
+  .framework-selection h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  .framework-selection button:not(.back-button) {
+    width: 100%;
+    max-width: 250px;
+    height: 100px;
+    margin: 10px 0;
+    padding-top: 0;
+    padding-left: 80px;
+    text-align: left;
+    font-size: 1.1rem;
+  }
+
+  .framework-selection button:not(.back-button)::before {
+    left: 20px;
+    transform: none;
+    top: 50%;
+    margin-top: -30px;
+  }
+
+  .framework-selection button:not(.back-button):hover::before {
+    transform: scale(1.1);
+  }
+
+  /* Arquitectura */
+  .architecture-selection .architecture-btn {
+    width: 100%;
+    max-width: 250px;
+    font-size: 1rem;
+    padding: 15px;
+  }
+
+  .architecture-selection h3,
+  .language-selection h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+  }
+
+  /* Botón regresar */
+  .back-button {
+    top: 12px;
+    left: 12px;
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  /* Modal de Bootstrap */
+  .modal-dialog {
+    margin: 10px;
+  }
+
+  .modal-content {
+    border-radius: 10px;
+  }
+
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding: 15px;
+  }
+
+  .modal-title {
+    font-size: 1.1rem;
+  }
+
+  .modal-body p {
+    font-size: 14px;
+  }
+
+  .modal-footer .btn {
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+
+  /* Toast en mobile */
+  .toast-container {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+  }
+
+  .toast {
+    min-width: auto;
+    max-width: 100%;
+  }
+
+  /* Tablas en mobile */
+  .table-responsive {
+    margin: 0 -15px;
+  }
+
+  table {
+    font-size: 12px;
+    min-width: 500px;
+  }
+
+  table th,
+  table td {
+    padding: 6px 4px;
+  }
+
+  /* Botones generales */
+  .btn {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  /* Formularios */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  /* Custom textarea */
+  .custom-textarea {
+    font-size: 12px;
+    padding: 8px;
+  }
+
+  /* Arrows y widgets */
+  .arrow-tutorial,
+  .arrow-terminal,
+  .arrow-remote,
+  .arrow-sql {
+    font-size: 28px;
+  }
+
+  /* SIDEBAR MOBILE PEQUEÑO */
+  .main-sidebar {
+    width: 280px;
+    max-width: 85vw;
+  }
+
+  .mobile-menu-toggle {
+    top: 10px;
+    left: 10px;
+    padding: 10px 12px;
+  }
+
+  .mobile-menu-toggle i {
+    font-size: 18px;
+  }
+
+  .content-wrapper {
+    padding-top: 50px;
+  }
+
+  .content-header h1 {
+    font-size: 1.3rem;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .brand-link {
+    padding: 12px;
+  }
+
+  .brand-text {
+    font-size: 1.1rem;
+  }
+
+  .nav-sidebar .nav-link {
+    padding: 10px 15px;
+  }
+
+  .nav-sidebar .nav-link p {
+    font-size: 14px;
+  }
+
+  /* TUTORIAL MOBILE PEQUEÑO */
+  .arrow-container {
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+
+  .arrow-tutorial,
+  .arrow-terminal,
+  .arrow-remote,
+  .arrow-sql {
+    font-size: 20px !important;
+  }
+
+  .arrow-tutorial-text,
+  .arrow-terminal-text,
+  .arrow-sql-text {
+    font-size: 13px;
+  }
+
+  .row {
+    margin-bottom: 15px;
+  }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE SMALL (Max Width 360px)
+   ========================================= */
+
+@media (max-width: 360px) {
+  .modal-language-architecture {
+    padding: 45px 12px 15px;
+  }
+
+  .modal-language-architecture h2 {
+    font-size: 1.1rem;
+  }
+
+  .language-selection button,
+  .framework-selection button:not(.back-button),
+  .architecture-selection .architecture-btn {
+    max-width: 220px;
+    height: 90px;
+    font-size: 1rem;
+  }
+
+  .language-selection img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .framework-selection button:not(.back-button)::before {
+    width: 45px;
+    height: 45px;
+  }
+
+  table {
+    font-size: 11px;
+  }
+}
+
+
+/* =========================================
+   LANDSCAPE MOBILE
+   ========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .modal-language-architecture {
+    max-height: 95vh;
+    padding: 40px 20px 15px;
+  }
+
+  .modal-language-architecture h2 {
+    font-size: 1.2rem;
+    top: 10px;
+  }
+
+  .language-selection button,
+  .framework-selection button:not(.back-button) {
+    height: 80px;
+  }
+
+  .language-selection img {
+    width: 35px;
+    height: 35px;
+  }
+
+  .architecture-selection h3,
+  .language-selection h3,
+  .framework-selection h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+  }
+}
+
+
+/* =========================================
+   UTILIDADES GENERALES RESPONSIVE
+   ========================================= */
+
+/* Prevenir scroll cuando hay modal */
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Touch feedback */
+button:active {
+  transform: scale(0.98);
+}
+/* =========================================
+    TUTORIAL Y CONTENIDO
+   ========================================= */
+
+/* Tutorial - arreglar alineación de flechas */
+.arrow-container {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+}
+
+.arrow-container i {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.arrow-container span {
+  flex: 1;
+  position: static;
+  top: auto;
+  left: auto;
+}
+
+/* Contenido principal - SIN SCROLL INTERNO */
+.content-wrapper {
+  overflow-y: visible !important;
+  height: auto !important;
+  min-height: 100vh;
+}
+
+.content.appcontenido {
+  overflow-y: visible !important;
+  height: auto !important;
+  padding-bottom: 30px;
+}
+
+/* Container fluid para que tenga scroll */
+.container-fluid {
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Cards y formularios */
+.card {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+/* FIX PARA IFRAME - ELIMINAR SCROLL */
+.App {
+  width: 100%;
+  height: auto !important;
+  min-height: 800px;
+  overflow: visible !important;
+}
+
+.App iframe {
+  width: 100%;
+  height: 850px !important;
+  min-height: 850px;
+  border: none;
+  display: block;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .arrow-container {
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .arrow-container i {
+    font-size: 20px !important;
+  }
+
+  /* SIN SCROLL EN MÓVIL */
+  .content-wrapper {
+    height: auto !important;
+    min-height: 100vh;
+    overflow-y: visible !important;
+    padding-bottom: 40px;
+  }
+
+  .appcontenido {
+    height: auto !important;
+    min-height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* SQL content */
+  .content {
+    padding: 15px;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .container-fluid {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Cards responsive */
+  .card {
+    margin-bottom: 20px;
+  }
+
+  /* FIX IFRAME MÓVIL */
+  .App {
+    min-height: 700px !important;
+  }
+
+  .App iframe {
+    height: 750px !important;
+    min-height: 750px !important;
+  }
+
+  .card-body {
+    padding: 15px;
+  }
+
+  /* Form groups */
+  .form-group {
+    margin-bottom: 15px;
+  }
+
+  label {
+    font-size: 14px;
+    margin-bottom: 5px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .arrow-container {
+    padding: 10px;
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .arrow-container i {
+    font-size: 18px !important;
+    margin-top: 0;
+  }
+
+  .arrow-container span {
+    font-size: 13px;
+  }
+
+  /* Más espacio para contenido */
+  .content-wrapper {
+    padding-bottom: 50px;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  /* IFRAME MOBILE PEQUEÑO */
+  .App {
+    min-height: 650px !important;
+  }
+
+  .App iframe {
+    height: 700px !important;
+    min-height: 700px !important;
+  }
+}

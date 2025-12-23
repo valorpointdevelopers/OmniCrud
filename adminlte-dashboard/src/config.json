@@ -1,0 +1,26 @@
+{
+  "SERVER_URL_TABLES": "https://crud.valorpoint.net/crear_tablas.php"    ,
+    "server_generador": "https://crudgen.valorpoint.net/core/index.php?generator=new&uuid=",
+   "SERVER_REGISTRO": "https://crud.valorpoint.net/registro.php",
+    "SERVER_VALIDAR_CODIGO": "https://crud.valorpoint.net/validar_codigo.php",
+    "SERVER_GENERATEANGULAR": "https://crud.valorpoint.net/generateAngularCrud.php",
+    "SERVER_GENERATEVUE": "https://crud.valorpoint.net/generateVueCrud.php",
+    "SERVER_GENERATE_SPRING" : "https://crud.valorpoint.net/generateSpringCrud.php",
+    "SERVER_URL_CALLER": "https://crud.valorpoint.net/CallerLenguage.php",
+
+    "TEMPLATE_VUE": "../../templates/vue-crud-app",
+    "TEMPLATE_SPRING": "../../templates/javacrud",
+    "TEMPLATE_ANGULAR_GLOBAL": "../../templates/frontend-crud",
+    "TEMPLATE_ANGULAR_MODULE": "../../templates/frontend-crud/src/app/productos",
+
+
+    "OUTPUT_VUE": "../../outputVue",
+    "OUTPUT_ANGULAR": "../../outputAngular",
+    "OUTPUT_SPRING": "../../outputSpring"
+
+
+
+
+    
+}
+ 
